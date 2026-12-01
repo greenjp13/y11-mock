@@ -162,7 +162,7 @@
               <span id="mockP4Status" class="text-xs font-semibold text-slate-500">Not attempted</span>
             </div>
             <h3 class="text-base font-bold text-slate-900 mt-2">Mock Paper 4 (Extended)</h3>
-            <p class="text-sm text-slate-600 mt-1">90 minutes (113 mins with +25%) · 75 marks. Multi-part structured questions covering compound interest, mensuration, sine/cosine rules, 3D trig, differentiation, and circle theorems.</p>
+            <p class="text-sm text-slate-600 mt-1">90 minutes (113 mins with +25%) · 75 marks. Multi-part structured questions covering compound interest, mensuration, sine/cosine rules, 3D trig, and circle theorems.</p>
           </div>
           <a href="mock-paper4.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
             Open Paper 4 Mock →
@@ -298,7 +298,10 @@
       questions: {}, // e.g. { 'E2-Q01': 'E2-Q99' }
       skills: {},    // e.g. { 'e1_1': 'e1_1_new' }
       strands: {},   // e.g. { 'number': 'num' }
-      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} } // e.g. { paper2: { '3': '5' } }
+      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} }, // e.g. { paper2: { '3': '5' } }
+      // Questions removed from the site: saved flags for these ids are dropped
+      // on the student's next visit. Append entries; never remove old ones.
+      retiredQuestions: ['E2-Q06', 'E2-Q11', 'E6-Q02']
     };
 
     function migrateSavedState(s) {
@@ -318,6 +321,12 @@
       remapKeys(s.skills, ID_MIGRATIONS.skills);
       remapKeys(s.rag, ID_MIGRATIONS.strands);
       remapKeys(s.diagnostics, ID_MIGRATIONS.strands);
+      (ID_MIGRATIONS.retiredQuestions || []).forEach(qId => {
+        if (s.questions && qId in s.questions) {
+          delete s.questions[qId];
+          changed = true;
+        }
+      });
       if (s.questions && Object.keys(ID_MIGRATIONS.strands).length) {
         Object.values(s.questions).forEach(q => {
           if (q && ID_MIGRATIONS.strands[q.strand]) {
@@ -436,10 +445,9 @@
           { id: 'e2_3', text: 'Rearranging complex formulae (subject appearing twice, roots/fractions)', dfm: '391' },
           { id: 'e2_4', text: 'Solving quadratics by factorising, quadratic formula & completing the square', dfm: '367, 413, 415, 417' },
           { id: 'e2_5', text: 'Simultaneous equations (linear & linear-quadratic)', dfm: '276, 419' },
-          { id: 'e2_6', text: 'Linear inequalities & 2-variable inequality region shading on graphs', dfm: '309, 339–341, 456a–g' },
           { id: 'e2_7', text: 'Sequences: linear, quadratic ($an^2+bn+c$), cubic & geometric $n$th terms', dfm: '205, 369, 370, 371d' },
           { id: 'e2_8', text: 'Functions: domain, range, composite $fg(x)$ & inverse $f^{-1}(x)$', dfm: '435–437, 564g' },
-          { id: 'e2_9', text: 'Sketching curves (asymptotes), speed/distance–time graphs & differentiation', dfm: '327, 420–427, 459, 512, 517' }
+          { id: 'e2_9', text: 'Sketching curves (asymptotes) & speed/distance–time graphs', dfm: '327, 420–427, 459' }
         ],
         diagnostics: [
           {
@@ -588,7 +596,6 @@
           { id: 'e6_2', text: 'Exact trig values ($0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$) on Paper 2', dfm: '412' },
           { id: 'e6_3', text: 'Sine Rule (including obtuse angle / ambiguous case awareness)', dfm: '465' },
           { id: 'e6_4', text: 'Cosine Rule, non-right triangle area ($\\frac{1}{2}ab\\sin C$) & shortest distance', dfm: '466, 467' },
-          { id: 'e6_5', text: 'Trigonometric graphs ($\\sin, \\cos, \\tan$) & equations in $0^\\circ \\le x \\le 360^\\circ$', dfm: '431, 434, 503a' },
           { id: 'e6_6', text: '3D Trigonometry: space diagonals & angle between a line and a plane', dfm: '411, 470' }
         ],
         diagnostics: [

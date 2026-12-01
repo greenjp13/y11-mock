@@ -138,7 +138,10 @@
       questions: {}, // e.g. { 'E2-Q01': 'E2-Q99' }
       skills: {},    // e.g. { 'e1_1': 'e1_1_new' }
       strands: {},   // e.g. { 'number': 'num' }
-      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} } // e.g. { paper2: { '3': '5' } }
+      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} }, // e.g. { paper2: { '3': '5' } }
+      // Questions removed from the site: saved flags for these ids are dropped
+      // on the student's next visit. Append entries; never remove old ones.
+      retiredQuestions: ['E2-Q06', 'E2-Q11', 'E6-Q02']
     };
 
     function migrateSavedState(s) {
@@ -158,6 +161,12 @@
       remapKeys(s.skills, ID_MIGRATIONS.skills);
       remapKeys(s.rag, ID_MIGRATIONS.strands);
       remapKeys(s.diagnostics, ID_MIGRATIONS.strands);
+      (ID_MIGRATIONS.retiredQuestions || []).forEach(qId => {
+        if (s.questions && qId in s.questions) {
+          delete s.questions[qId];
+          changed = true;
+        }
+      });
       if (s.questions && Object.keys(ID_MIGRATIONS.strands).length) {
         Object.values(s.questions).forEach(q => {
           if (q && ID_MIGRATIONS.strands[q.strand]) {
@@ -207,8 +216,8 @@
       "416a": "Determine the minimum point of a quadratic graph from completed square form.",
       "415b": "Solve a quadratic equation by completing the square.",
       "386f": "Determine and use the formula connecting two variables that are inversely proportional, possibly involving powers or roots.",
-      "512b": "Differentiate a collection of terms with integer exponents.",
-      "520c": "Find an equation of a tangent to a polynomial curve.",
+      "426a": "Sketch the basic quadratic (y=x^2), cubic (y=x^3), reciprocal (y=1/x) and exponential (y=a^x) graphs.",
+      "462a": "Solve an equation of the form ax + \\frac{b}{x} + c = 0 or \\frac{a}{x^2} + \\frac{b}{x} = c.",
       "459d": "Calculate an acceleration from a speed–time graph using the gradient.",
       "459h": "Calculate the total distance from a speed–time graph.",
       "326b": "Determine average speed by combining two parts of a journey.",
@@ -304,9 +313,9 @@
         num: 8,
         strand: 'algebra',
         marks: 5,
-        dfm: '512b, 520c',
-        prompt: 'A curve has equation $y = x^3 - 4x^2 + 5x + 2$.<br>(a) Find $\\dfrac{dy}{dx}$.<br>(b) Find the equation of the tangent to the curve at the point where $x = 2$.',
-        solution: '(a) $\\dfrac{dy}{dx} = 3x^2 - 8x + 5$ <strong>[B2]</strong> (B1 for two terms correct).<br>(b) At $x = 2$: $y = 8 - 16 + 10 + 2 = 4$ <strong>[B1]</strong>; gradient $m = 3(4) - 8(2) + 5 = 1$ <strong>[M1]</strong>.<br>$y - 4 = 1(x - 2) \\implies y = x + 2$ <strong>[A1]</strong>.'
+        dfm: '426a, 462a',
+        prompt: 'A curve has equation $y = \\dfrac{6}{x}$, where $x \\ne 0$.<br>(a) Write down the equations of the two asymptotes of the curve.<br>(b) Sketch the curve, showing clearly the two branches and how they approach the asymptotes.<br>(c) The line $y = x - 1$ intersects the curve at the points $A$ and $B$. Find the coordinates of $A$ and $B$.',
+        solution: '(a) $x = 0$ and $y = 0$ <strong>[B1, B1]</strong>.<br>(b) Two branches, in the first and third quadrants, approaching both asymptotes <strong>[B1]</strong>.<br>(c) $\\dfrac{6}{x} = x - 1 \\implies x^2 - x - 6 = 0$ <strong>[M1]</strong> $\\implies (x - 3)(x + 2) = 0 \\implies x = 3$ or $x = -2$.<br>When $x = 3$, $y = 2$; when $x = -2$, $y = -3$, so $A(3, 2)$ and $B(-2, -3)$ <strong>[A1]</strong>.'
       },
       {
         num: 9,

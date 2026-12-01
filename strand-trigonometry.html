@@ -61,7 +61,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1.5 flex-1">
             <h2 class="text-base font-bold text-slate-900">E6 Decision Tree: Choosing the Right Trig Rule + Exact Values</h2>
-            <p class="text-xs text-slate-600">CIE gives Sine Rule, Cosine Rule, and $\frac{1}{2}ab\sin C$ on Page 2—but <strong>exact values for $0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ$</strong> and <strong>trig graph symmetries ($0^\circ \le x \le 360^\circ$)</strong> must be memorised.</p>
+            <p class="text-xs text-slate-600">CIE gives Sine Rule, Cosine Rule, and $\frac{1}{2}ab\sin C$ on Page 2—but <strong>exact values for $0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ$</strong> must be memorised.</p>
           </div>
           <!-- Inline SVG: 30-60-90 & 45-45-90 Exact Triangles -->
           <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-center gap-4">
@@ -137,22 +137,14 @@
             </ul>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-700">2. Trig Equations in $0^\circ \le x \le 360^\circ$ (E6.4)</p>
-            <ul class="list-disc pl-4 space-y-1 text-slate-700">
-              <li><strong>$\sin x = k$:</strong> Second solution via $180^\circ - x_1$ (if $&lt; 0$, use $180^\circ + \alpha$ and $360^\circ - \alpha$).</li>
-              <li><strong>$\cos x = k$:</strong> Second solution via $360^\circ - x_1$ (symmetric about $180^\circ$).</li>
-              <li><strong>$\tan x = k$:</strong> Repeats every $180^\circ$, so $x_2 = x_1 + 180^\circ$.</li>
-            </ul>
-          </div>
-          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-700">3. Shortest Distance from a Point to a Line</p>
+            <p class="font-bold text-indigo-700">2. Shortest Distance from a Point to a Line</p>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
               <li>The shortest distance from vertex $C$ to line $AB$ is ALWAYS the <strong>perpendicular height $h$</strong>.</li>
               <li>Find $\text{Area} = \frac{1}{2}ab\sin C$, then equate to $\frac{1}{2} \times AB \times h$ (or use $h = b\sin A$).</li>
             </ul>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-700">4. 3D Trigonometry Strategy</p>
+            <p class="font-bold text-indigo-700">3. 3D Trigonometry Strategy</p>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
               <li><strong>Step 1:</strong> Find the diagonal across the <strong>2D base</strong> first using Pythagoras (or Cosine Rule).</li>
               <li><strong>Step 2:</strong> Extract the vertical right-angled triangle containing the 3D line and its base projection, then use $\tan^{-1}\left(\frac{\text{height}}{\text{base diagonal}}\right)$.</li>
@@ -230,7 +222,10 @@
       questions: {}, // e.g. { 'E2-Q01': 'E2-Q99' }
       skills: {},    // e.g. { 'e1_1': 'e1_1_new' }
       strands: {},   // e.g. { 'number': 'num' }
-      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} } // e.g. { paper2: { '3': '5' } }
+      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} }, // e.g. { paper2: { '3': '5' } }
+      // Questions removed from the site: saved flags for these ids are dropped
+      // on the student's next visit. Append entries; never remove old ones.
+      retiredQuestions: ['E2-Q06', 'E2-Q11', 'E6-Q02']
     };
 
     function migrateSavedState(s) {
@@ -250,6 +245,12 @@
       remapKeys(s.skills, ID_MIGRATIONS.skills);
       remapKeys(s.rag, ID_MIGRATIONS.strands);
       remapKeys(s.diagnostics, ID_MIGRATIONS.strands);
+      (ID_MIGRATIONS.retiredQuestions || []).forEach(qId => {
+        if (s.questions && qId in s.questions) {
+          delete s.questions[qId];
+          changed = true;
+        }
+      });
       if (s.questions && Object.keys(ID_MIGRATIONS.strands).length) {
         Object.values(s.questions).forEach(q => {
           if (q && ID_MIGRATIONS.strands[q.strand]) {
@@ -280,7 +281,6 @@
 
     const DFM_INFO = {
       "412b": "Calculate the value of an expression using exact trigonometric ratios.",
-      "503a": "Solve a trigonometric equation given in the form \\sin x = k, \\cos x = k or \\tan x = k where x is in degrees.",
       "466a": "Use the cosine rule/Law of Cosines to determine unknown sides in non right-angled triangles.",
       "412d": "Determine a length by using an exact trigonometric ratio combined with Pythagoras or further trigonometry.",
       "465c": "Use the sine rule/Law of Sines to determine obtuse angles in non right-angled triangles.",
@@ -399,17 +399,17 @@
         solution: '(a) $\\dfrac{1}{2} + \\left(\\dfrac{\\sqrt{2}}{2}\\right)^2$ <strong>[M1]</strong> $= \\dfrac{1}{2} + \\dfrac{1}{2} = 1$ <strong>[A1]</strong>.<br>(b) $\\dfrac{\\sqrt{3}}{\\frac{\\sqrt{3}}{2}}$ <strong>[M1]</strong> $= \\sqrt{3} \\times \\dfrac{2}{\\sqrt{3}} = 2$ <strong>[A1]</strong>.'
       },
       {
-        id: 'E6-Q02',
+        id: 'E6-Q02b',
         paper: 'P2',
         tier: 'Extended',
         marks: 4,
-        topic: 'Solving Trigonometric Equations (E6.4)',
-        dfm: '503a',
-        prompt: 'Solve the following equations for $0^\\circ \\le x \\le 360^\\circ$ without using a calculator:<br>(a) $2\\cos x + 1 = 0$<br>(b) $\\tan x = \\sqrt{3}$',
-        hint1: 'In (a), rearrange to $\\cos x = -\\frac{1}{2}$. Since cosine is negative, look in the 2nd and 3rd quadrants.',
-        hint2: 'In (b), $\\tan 60^\\circ = \\sqrt{3}$ and the period of $\\tan x$ is $180^\\circ$.',
-        setup: '$\\cos x = -\\dfrac{1}{2}$ (base angle $60^\\circ$); $\\quad \\tan x = \\sqrt{3}$ (add $180^\\circ$).',
-        solution: '(a) $\\cos x = -\\dfrac{1}{2}$ (acute angle $60^\\circ$) <strong>[M1]</strong>.<br>Quadrants 2 &amp; 3: $x = 180^\\circ - 60^\\circ = 120^\\circ$ and $x = 180^\\circ + 60^\\circ = 240^\\circ$ <strong>[A1]</strong>.<br>(b) $x = 60^\\circ$ <strong>[B1]</strong> and $x = 60^\\circ + 180^\\circ = 240^\\circ$ <strong>[B1]</strong>.'
+        topic: 'Exact SOHCAHTOA (Non-Calc)',
+        dfm: '412c',
+        prompt: 'A ladder of length $6\\text{ m}$ rests against a vertical wall. The ladder makes an angle of $60^\\circ$ with the horizontal ground.<br>(a) Find the exact height above the ground reached by the top of the ladder.<br>(b) Find the exact distance of the foot of the ladder from the wall.',
+        hint1: 'Sketch the right-angled triangle: the ladder is the hypotenuse ($6\\text{ m}$) and the wall is the side opposite the $60^\\circ$ angle.',
+        hint2: 'Use $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$ for (a) and $\\cos 60^\\circ = \\dfrac{1}{2}$ for (b).',
+        setup: 'Height $= 6\\sin 60^\\circ$; $\\quad$ distance $= 6\\cos 60^\\circ$.',
+        solution: '(a) Height $= 6\\sin 60^\\circ = 6 \\times \\dfrac{\\sqrt{3}}{2} = 3\\sqrt{3}\\text{ m}$ <strong>[M1, A1]</strong>.<br>(b) Distance $= 6\\cos 60^\\circ = 6 \\times \\dfrac{1}{2} = 3\\text{ m}$ <strong>[M1, A1]</strong>.'
       },
       {
         id: 'E6-Q03',

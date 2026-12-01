@@ -138,7 +138,10 @@
       questions: {}, // e.g. { 'E2-Q01': 'E2-Q99' }
       skills: {},    // e.g. { 'e1_1': 'e1_1_new' }
       strands: {},   // e.g. { 'number': 'num' }
-      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} } // e.g. { paper2: { '3': '5' } }
+      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} }, // e.g. { paper2: { '3': '5' } }
+      // Questions removed from the site: saved flags for these ids are dropped
+      // on the student's next visit. Append entries; never remove old ones.
+      retiredQuestions: ['E2-Q06', 'E2-Q11', 'E6-Q02']
     };
 
     function migrateSavedState(s) {
@@ -158,6 +161,12 @@
       remapKeys(s.skills, ID_MIGRATIONS.skills);
       remapKeys(s.rag, ID_MIGRATIONS.strands);
       remapKeys(s.diagnostics, ID_MIGRATIONS.strands);
+      (ID_MIGRATIONS.retiredQuestions || []).forEach(qId => {
+        if (s.questions && qId in s.questions) {
+          delete s.questions[qId];
+          changed = true;
+        }
+      });
       if (s.questions && Object.keys(ID_MIGRATIONS.strands).length) {
         Object.values(s.questions).forEach(q => {
           if (q && ID_MIGRATIONS.strands[q.strand]) {
@@ -205,7 +214,9 @@
       "564g": "Determine the range of a quadratic function by completing the square.",
       "419b": "Solve non-linear simultaneous equations/systems of equations where y is the subject of both equations, to give a quadratic equation to be solved.",
       "361a": "Determine time before a value reaches a given value given some known compound percentage change.",
-      "517b": "Determine the stationary points of a cubic function.",
+      "426a": "Sketch the basic quadratic (y=x^2), cubic (y=x^3), reciprocal (y=1/x) and exponential (y=a^x) graphs.",
+      "424a": "Identify the y-intercept of an exponential graph given in the form y=a^x.",
+      "424i": "Identify asymptotes given the equation of an exponential graph of the form y=ka^x + b for fractional a.",
       "272i": "Determine the equation of a straight line in the form y=mx+c given two points.",
       "445e": "Find an equation of a line perpendicular to another that passes through a given point.",
       "269b": "Determine the x or y intercept of a straight line given an equation by substitution of 0.",
@@ -275,9 +286,9 @@
         num: 5,
         strand: 'algebra',
         marks: 6,
-        dfm: '359b, 361a, 517b',
-        prompt: '(a) The population $P$ of a town $t$ years after the start of 2020 is modelled by $P = 24\\,000 \\times 1.045^t$.<br>(i) Calculate the predicted population at the start of 2026, correct to the nearest integer.<br>(ii) Find the first year in which the population at the start of the year exceeds $40\\,000$.<br>(b) A curve has equation $y = x^3 - 6x^2 + 5$. Use differentiation to find the coordinates of its local minimum turning point.',
-        solution: '(a)(i) $t = 6$: $P = 24\\,000 \\times 1.045^6 = 31\\,254.24 \\approx 31\\,254$ <strong>[M1, A1]</strong>.<br>(a)(ii) Test $t = 11$: $24\\,000 \\times 1.045^{11} = 38\\,948$; test $t = 12$: $24\\,000 \\times 1.045^{12} = 40\\,701 > 40\\,000$ <strong>[M1]</strong>.<br>Year $= 2020 + 12 = 2032$ <strong>[A1]</strong>.<br>(b) $\\dfrac{dy}{dx} = 3x^2 - 12x = 0 \\implies 3x(x - 4) = 0 \\implies x = 0$ or $x = 4$ <strong>[M1]</strong>.<br>At $x = 4$, $\\dfrac{d^2y}{dx^2} = 12 > 0$ (minimum) and $y = 4^3 - 6(4^2) + 5 = -27 \\implies (4, -27)$ <strong>[A1]</strong>.'
+        dfm: '359b, 361a, 426a, 424a, 424i',
+        prompt: '(a) The population $P$ of a town $t$ years after the start of 2020 is modelled by $P = 24\\,000 \\times 1.045^t$.<br>(i) Calculate the predicted population at the start of 2026, correct to the nearest integer.<br>(ii) Find the first year in which the population at the start of the year exceeds $40\\,000$.<br>(b) Sketch the graph of $y = 1.045^x$. On your sketch, show the coordinates of the point where the graph crosses the $y$-axis and the equation of its asymptote.',
+        solution: '(a)(i) $t = 6$: $P = 24\\,000 \\times 1.045^6 = 31\\,254.24 \\approx 31\\,254$ <strong>[M1, A1]</strong>.<br>(a)(ii) Test $t = 11$: $24\\,000 \\times 1.045^{11} = 38\\,948$; test $t = 12$: $24\\,000 \\times 1.045^{12} = 40\\,701 > 40\\,000$ <strong>[M1]</strong>.<br>Year $= 2020 + 12 = 2032$ <strong>[A1]</strong>.<br>(b) Increasing exponential curve passing through $(0, 1)$ <strong>[B1]</strong>, correctly approaching its asymptote $y = 0$ <strong>[B1]</strong>.'
       },
       {
         num: 6,

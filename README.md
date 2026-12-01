@@ -22,7 +22,10 @@ All student progress is stored **in the browser** (localStorage key
 - Every question carries a granular Dr Frost Maths skill code (`dfm:` field),
   shown as a pill with the skill description on hover.
 - An `ID_MIGRATIONS` hook in every page remaps students' saved progress if IDs
-  are ever renamed — fill the maps rather than renaming in place.
+  are ever renamed — fill the maps rather than renaming in place. Its
+  `retiredQuestions` list also drops saved ✓/⚑ flags for questions removed
+  from the site (e.g. `E2-Q06` → `E2-Q06b`, `E2-Q11` → `E2-Q11b`,
+  `E6-Q02` → `E6-Q02b` before the Y11 mock).
 - The mock exam clock persists across reloads/closed tabs (exam time keeps
   running; reload auto-resumes).
 - Calculator rules are labelled explicitly everywhere: Paper 2 items are

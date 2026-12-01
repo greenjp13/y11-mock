@@ -61,7 +61,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1.5 flex-1">
             <h2 class="text-base font-bold text-slate-900">E2 Decision Tree: Picking the Right Algebraic Method</h2>
-            <p class="text-xs text-slate-600">CIE 0580 Extended tests algebraic manipulation, functions (including domain &amp; range), linear inequality regions, curve asymptotes, and differentiation.</p>
+            <p class="text-xs text-slate-600">CIE 0580 Extended tests algebraic manipulation, functions (including domain &amp; range), curve asymptotes, and sketching curves &amp; speed–time graphs.</p>
           </div>
           <!-- Inline SVG Visual Reference: Reciprocal & Exponential Asymptotes -->
           <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-center gap-4">
@@ -85,11 +85,10 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-700">1. Quadratics &amp; Linear Inequality Regions</p>
+            <p class="font-bold text-indigo-700">1. Quadratics</p>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
               <li><strong>"Give your answer to 2 d.p. / 3 s.f."</strong> $\implies$ Use the <strong>Quadratic Formula</strong> (Paper 4).</li>
               <li><strong>"Write in the form $(x+p)^2 + q$"</strong> $\implies$ <strong>Complete the Square</strong>; turning point is $(-p, q)$.</li>
-              <li><strong>2D Linear Regions:</strong> Solid line for $\le$ or $\ge$; dashed line for $&lt;$ or $&gt;$. Test $(0,0)$ to check which side satisfies the inequality.</li>
             </ul>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
@@ -101,11 +100,11 @@
             </ul>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-700">3. Differentiation &amp; Turning Points</p>
+            <p class="font-bold text-indigo-700">3. Sketching Curves &amp; Speed–Time Graphs</p>
             <ul class="list-disc pl-4 space-y-1 text-slate-700">
-              <li>Power rule: $\frac{\mathrm{d}}{\mathrm{d}x}(ax^n) = anx^{n-1}$; constants differentiate to $0$.</li>
-              <li><strong>Stationary / turning points:</strong> Set $\frac{\mathrm{d}y}{\mathrm{d}x} = 0$, solve for $x$, then substitute back into the <strong>original $y$</strong> for coordinates.</li>
-              <li>Nature: $\frac{\mathrm{d}^2y}{\mathrm{d}x^2} &gt; 0 \implies$ minimum; $\frac{\mathrm{d}^2y}{\mathrm{d}x^2} &lt; 0 \implies$ maximum.</li>
+              <li><strong>Reciprocal $y = \frac{a}{x}$:</strong> Asymptotes are $x = 0$ and $y = 0$ — the curve approaches them but never touches.</li>
+              <li><strong>Exponential $y = ka^x$:</strong> Passes through $(0, k)$ with horizontal asymptote $y = 0$; the curve rises ever more steeply.</li>
+              <li><strong>Speed–time graphs:</strong> Gradient $=$ acceleration; area under the graph $=$ distance travelled.</li>
             </ul>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
@@ -188,7 +187,10 @@
       questions: {}, // e.g. { 'E2-Q01': 'E2-Q99' }
       skills: {},    // e.g. { 'e1_1': 'e1_1_new' }
       strands: {},   // e.g. { 'number': 'num' }
-      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} } // e.g. { paper2: { '3': '5' } }
+      mockNums: { paper2: {}, paper4: {}, paper2b: {}, paper4b: {} }, // e.g. { paper2: { '3': '5' } }
+      // Questions removed from the site: saved flags for these ids are dropped
+      // on the student's next visit. Append entries; never remove old ones.
+      retiredQuestions: ['E2-Q06', 'E2-Q11', 'E6-Q02']
     };
 
     function migrateSavedState(s) {
@@ -208,6 +210,12 @@
       remapKeys(s.skills, ID_MIGRATIONS.skills);
       remapKeys(s.rag, ID_MIGRATIONS.strands);
       remapKeys(s.diagnostics, ID_MIGRATIONS.strands);
+      (ID_MIGRATIONS.retiredQuestions || []).forEach(qId => {
+        if (s.questions && qId in s.questions) {
+          delete s.questions[qId];
+          changed = true;
+        }
+      });
       if (s.questions && Object.keys(ID_MIGRATIONS.strands).length) {
         Object.values(s.questions).forEach(q => {
           if (q && ID_MIGRATIONS.strands[q.strand]) {
@@ -243,22 +251,22 @@
       "413a": "Complete the square for quadratic expressions given in the form x^2 + bx + c where b is even.",
       "416a": "Determine the minimum point of a quadratic graph when given in completed square form.",
       "417b": "Solve a quadratic equation using the quadratic formula to get numeric solutions.",
-      "456g": "Determine the linear inequalities represented by a region on a graph.",
+      "364": "Factorising a quadratic where the coefficient of the x^2 term is not 1.",
+      "367": "Solving quadratic equations by factorisation.",
       "419b": "Solve non-linear simultaneous equations/systems of equations where y is the subject of both equations, to give a quadratic equation to be solved.",
       "386f": "Determine and then use the formula connecting two variables which are inversely proportional, possibly involving powers/roots.",
       "436b": "Determine the inverse function for a linear expression.",
       "435c": "Determine the algebraic output of a composite function where at least one function is quadratic.",
       "564g": "Determine the range of a quadratic function by completing the square.",
       "369f": "Determine the nth term formula of a quadratic sequence in the form an^2+c",
-      "512b": "Differentiate a collection of terms with integer exponents.",
-      "517b": "Determine the stationary points of a cubic function.",
+      "426a": "Sketch the basic quadratic (y=x^2), cubic (y=x^3), reciprocal (y=1/x) and exponential (y=a^x) graphs.",
+      "424f": "Identify asymptotes given an exponential graph.",
       "459d": "Calculate an acceleration from a speed-time graph using gradient.",
       "459h": "Calculate the total distance from a speed-time graph.",
       "435a": "Calculate the numeric output of a composite function.",
       "358d": "Solve equations by transforming to the same base, leading to a linear equation.",
       "462d": "Solve an equation of the form \\frac{a}{bx+c} \\pm \\frac{d}{ex+f} = g",
-      "369h": "Determine the nth term formula of a quadratic sequence in the form an^2+bn+c",
-      "517a": "Determine the stationary point of a quadratic function using differentiation."
+      "369h": "Determine the nth term formula of a quadratic sequence in the form an^2+bn+c"
     };
 
     function dfmPills(codes) {
@@ -321,23 +329,6 @@
           q: 'Solve $y = 3x - 1$ and $y = x^2 + x - 4$.',
           ans: '$x = 3, y = 8$ and $x = -1, y = -4$',
           work: '$x^2 + x - 4 = 3x - 1 \\implies x^2 - 2x - 3 = 0 \\implies (x - 3)(x + 1) = 0$.'
-        }
-      },
-      {
-        title: 'Pair 4: Differentiation & Stationary Points (Paper 4 — Calculator)',
-        dfm: '517a, 517b',
-        iDo: {
-          q: 'Find the coordinates of the turning point of $y = 2x^2 - 12x + 7$ using differentiation.',
-          steps: [
-            'Differentiate: $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 4x - 12$.',
-            'Set derivative to $0$: $4x - 12 = 0 \\implies x = 3$.',
-            'Substitute $x = 3$ into original $y$: $y = 2(9) - 12(3) + 7 = -11$. Point is $(3, -11)$.'
-          ]
-        },
-        youDo: {
-          q: 'Find the $x$-coordinates of the stationary points of $y = x^3 - 12x + 4$.',
-          ans: '$x = 2$ and $x = -2$',
-          work: '$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 12 = 0 \\implies x^2 = 4 \\implies x = \\pm 2$.'
         }
       }
     ];
@@ -409,17 +400,17 @@
         solution: '$x = \\dfrac{7 \\pm \\sqrt{(-7)^2 - 4(3)(-5)}}{2(3)}$ <strong>[M1]</strong><br>$x = \\dfrac{7 \\pm \\sqrt{109}}{6}$ <strong>[M1]</strong><br>$x = 2.91$ or $x = -0.57$ (2 d.p.) <strong>[A1, A1]</strong>.'
       },
       {
-        id: 'E2-Q06',
+        id: 'E2-Q06b',
         paper: 'P2',
         tier: 'Extended',
         marks: 4,
-        topic: '2D Linear Inequality Regions',
-        dfm: '456g',
-        prompt: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div>The shaded region $R$ on the coordinate grid is bounded by the lines $x = 1$, $y = 4$, and $y = x$.<br>Write down the <strong>three inequalities</strong> that define the shaded region $R$.</div><svg width="160" height="145" viewBox="0 0 160 145" class="shrink-0 bg-slate-50 border border-slate-200 rounded-lg p-1"><line x1="20" y1="120" x2="150" y2="120" stroke="#94a3b8" stroke-width="1.2"/><line x1="30" y1="10" x2="30" y2="135" stroke="#94a3b8" stroke-width="1.2"/><polygon points="52,98 52,32 118,32" fill="#e0e7ff"/><line x1="52" y1="12" x2="52" y2="128" stroke="#334155" stroke-width="1.6"/><line x1="22" y1="32" x2="145" y2="32" stroke="#334155" stroke-width="1.6"/><line x1="30" y1="120" x2="140" y2="10" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4,3"/><text x="66" y="54" font-size="11" font-weight="bold" fill="#3730a3">R</text><text x="48" y="138" font-size="8.5" fill="#334155">1</text><text x="115" y="138" font-size="8.5" fill="#334155">4</text><text x="18" y="35" font-size="8.5" fill="#334155">4</text><text x="128" y="24" font-size="8" font-weight="bold" fill="#4f46e5">y = x</text></svg></div>',
-        hint1: 'Check whether each boundary line is solid ($\\le$ or $\\ge$) or dashed ($&lt;$ or $&gt;$).',
-        hint2: 'Test a point inside $R$, such as $(2, 3)$, to confirm the direction of each inequality.',
-        setup: 'Test $(2, 3)$ against $x = 1$, $y = 4$, and $y = x$ (dashed line).',
-        solution: '• To the right of solid line $x = 1$: $x \\ge 1$ <strong>[B1]</strong>.<br>• Below solid line $y = 4$: $y \\le 4$ <strong>[B1]</strong>.<br>• Above dashed line $y = x$: $y &gt; x$ <strong>[B2: B1 for $y &gt; x$ or $y \\ge x$, B1 for strict $&gt;$]</strong>.'
+        topic: 'Solving Quadratics by Factorising',
+        dfm: '364, 367',
+        prompt: '(a) Factorise $3x^2 - 10x - 8$.<br>(b) Hence solve the equation $3x^2 - 10x - 8 = 0$.',
+        hint1: 'Multiply $a \\times c = 3 \\times (-8) = -24$, so look for a pair of numbers with product $-24$ and sum $-10$.',
+        hint2: 'The pair is $-12$ and $+2$: split the middle term as $-12x + 2x$ and factorise each pair of terms.',
+        setup: '$3x^2 - 12x + 2x - 8 = 3x(x - 4) + 2(x - 4)$.',
+        solution: '(a) $3x^2 - 12x + 2x - 8 = 3x(x - 4) + 2(x - 4) = (3x + 2)(x - 4)$ <strong>[M1, A1]</strong>.<br>(b) $(3x + 2)(x - 4) = 0 \\implies x = -\\dfrac{2}{3}$ or $x = 4$ <strong>[B2: B1 for $-\\dfrac{2}{3}$, B1 for $4$]</strong>.'
       },
       {
         id: 'E2-Q07',
@@ -474,17 +465,17 @@
         solution: '2nd difference $= 4 \\implies 2n^2$ <strong>[M1, A1]</strong><br>Sequence minus $2n^2$: $(5-2), (11-8), (21-18), (35-32) = 3, 3, 3, 3$ <strong>[M1]</strong><br>$n$th term $= 2n^2 + 3$ <strong>[A1]</strong>.'
       },
       {
-        id: 'E2-Q11',
+        id: 'E2-Q11b',
         paper: 'P4',
         tier: 'Extended',
         marks: 4,
-        topic: 'Differentiation & Stationary Points',
-        dfm: '512b, 517b',
-        prompt: 'A curve has equation $y = x^3 - 3x^2 - 9x + 5$.<br>(a) Find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$.<br>(b) Find the coordinates of the two stationary points of the curve.',
-        hint1: 'Differentiate term by term, then set $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ and divide through by $3$.',
-        hint2: 'Substitute each $x$-value back into the original equation $y = x^3 - 3x^2 - 9x + 5$ to get the $y$-coordinates.',
-        setup: '$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 6x - 9 = 0 \\implies (x - 3)(x + 1) = 0$.',
-        solution: '(a) $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 6x - 9$ <strong>[B1]</strong>.<br>(b) $3x^2 - 6x - 9 = 0 \\implies x^2 - 2x - 3 = 0 \\implies (x - 3)(x + 1) = 0$ <strong>[M1]</strong><br>$x = 3 \\implies y = 27 - 27 - 27 + 5 = -22$, so $(3, -22)$ <strong>[A1]</strong>.<br>$x = -1 \\implies y = -1 - 3 + 9 + 5 = 10$, so $(-1, 10)$ <strong>[A1]</strong>.'
+        topic: 'Sketching Curves & Asymptotes',
+        dfm: '426a, 424f',
+        prompt: 'On separate sets of axes, sketch the graphs of:<br>(a) $y = \\dfrac{3}{x}$<br>(b) $y = 2^{x}$<br>On each sketch, show clearly the equations of any asymptotes and the coordinates of any points where the curve crosses the axes.',
+        hint1: '$y = \\dfrac{3}{x}$ has two branches, in the first and third quadrants, with the axes as asymptotes.',
+        hint2: '$y = 2^{x}$ is an increasing curve through $(0, 1)$ that gets closer to the line $y = 0$ as $x$ decreases.',
+        setup: 'Both curves have the asymptote $y = 0$; the reciprocal curve also has the asymptote $x = 0$.',
+        solution: '(a) Two branches in the first and third quadrants <strong>[B1]</strong>, with asymptotes $x = 0$ and $y = 0$ shown <strong>[B1]</strong>.<br>(b) Increasing curve passing through $(0, 1)$ <strong>[B1]</strong>, approaching its asymptote $y = 0$ <strong>[B1]</strong>.'
       },
       {
         id: 'E2-Q12',
